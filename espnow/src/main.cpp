@@ -1,18 +1,44 @@
 #include <Arduino.h>
+#include <WiFi.h>
+#include <DHT.h>
 
-// put function declarations here:
-int myFunction(int, int);
+
+
+#define DHTPIN 26
+#define DHTTYPE DHT22
+
+DHT dht(DHTPIN, DHTTYPE);
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+    Serial.begin(115200);
+    WiFi.mode(WIFI_STA);
+    dht.begin();
+
+    delay(1000);
+    Serial.println("DHT senzor pokrenut!");
+
+    Serial.print("MAC adress: ");
+    Serial.print(WiFi.macAddress());
+
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
+    float temperatura = dht.readTemperature();
+    float vlaznost = dht.readHumidity();
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+    if (isnan(temperatura) || isnan(vlaznost)) {
+        Serial.println("Greska pri ocitavanju senzora!");
+        delay(2000);
+        return;
+    }
+
+    Serial.print("Temperatura: ");
+    Serial.print(temperatura);
+    Serial.print(" C");
+
+    Serial.print(" | Vlaznost: ");
+    Serial.print(vlaznost);
+    Serial.println(" %");
+
+    delay(2000);
 }
