@@ -9,6 +9,8 @@
 
 DHT dht(DHTPIN, DHTTYPE);
 
+
+
 //uint8_t receiverAddress[] = {
   //  0x94, 0xE6, 0x86, 0xA8, 0x60, 0x0C
 //};
@@ -17,14 +19,30 @@ uint8_t receiverAddress[] = {
     0x94, 0xE6, 0x86, 0xA8, 0x60, 0x30
 };
 struct sensorData {
+    uint32_t sequence ;
     float temperatura;
     float vlaznost;
 };
 
+unsigned int sequence = 0;
 
 sensorData podaci;
 bool espReady = 0;
 
+
+void onAckRecv(const esp_now_recv_info_t *info,
+               const uint8_t *data, int len) {
+
+    if (len != sizeof(uint32_t)) {
+        return;
+    }
+
+    uint32_t ack;
+    memcpy(&ack, data, sizeof(ack));
+
+    Serial.print("ACK received: ");
+    Serial.println(ack);
+}
 void setup() {
     Serial.begin(115200);
     WiFi.mode(WIFI_STA);
@@ -57,11 +75,13 @@ void setup() {
         return;
     }
 
+    esp_now_register_recv_cb(onAckRecv);
     espReady = 1;
     Serial.println("Sender ready!");
 }
 
-void loop() {
+void loop() 
+{
 
     if (!espReady) 
     {
@@ -77,7 +97,8 @@ void loop() {
         delay(2000);
         return;
     }
-
+    podaci.sequence++;
+    
     esp_err_t result = esp_now_send(
         receiverAddress,
         (uint8_t*)&podaci,
