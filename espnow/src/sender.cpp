@@ -9,10 +9,13 @@
 
 DHT dht(DHTPIN, DHTTYPE);
 
-uint8_t receiverAddress[] = {
-    0x24, 0x6F, 0x28, 0xA1, 0xB2, 0xC3
-};
+//uint8_t receiverAddress[] = {
+  //  0x94, 0xE6, 0x86, 0xA8, 0x60, 0x0C
+//};
 
+uint8_t receiverAddress[] = {
+    0x94, 0xE6, 0x86, 0xA8, 0x60, 0x30
+};
 struct sensorData {
     float temperatura;
     float vlaznost;
@@ -54,7 +57,7 @@ void setup() {
         return;
     }
 
-    bool espReady = 1;
+    espReady = 1;
     Serial.println("Sender ready!");
 }
 
