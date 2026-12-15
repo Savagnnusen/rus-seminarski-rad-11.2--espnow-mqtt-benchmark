@@ -2,7 +2,7 @@
 #include <WiFi.h>
 #include <DHT.h>
 #include <esp_now.h>
-
+#include <atomic>
 
 #define DHTPIN 26
 #define DHTTYPE DHT22
@@ -43,6 +43,12 @@ void onAckRecv(const esp_now_recv_info_t *info,
     Serial.print("ACK received: ");
     Serial.println(ack);
 }
+
+unsigned long sendTime = 0;
+const unsigned long ACK_TIMEOUT = 500;
+
+std::atomic<uint32_t> lastAck{0};
+
 void setup() {
     Serial.begin(115200);
     WiFi.mode(WIFI_STA);
@@ -80,6 +86,7 @@ void setup() {
     Serial.println("Sender ready!");
 }
 
+bool waitingForAck;
 void loop() 
 {
 
@@ -98,20 +105,44 @@ void loop()
         return;
     }
     podaci.sequence++;
-    
-    esp_err_t result = esp_now_send(
+    waitingForAck = 1;
+    sendTime = millis();
+
+      esp_err_t result = esp_now_send(
         receiverAddress,
         (uint8_t*)&podaci,
         sizeof(podaci)
     );
 
+
+  
+
+
     if (result == ESP_OK) 
     {
         Serial.println("Data queued for sending!");
+       
     } 
     else 
     {
         Serial.println("Send error!");
+         waitingForAck = 0;
+    }
+
+    while (waitingForAck)
+    {
+        if (millis() - sendTime >= ACK_TIMEOUT)
+        {
+            Serial.println("ACK timeout!");
+            waitingForAck = false;
+        }
+        else if (lastAck.load() == podaci.sequence)
+        {
+            Serial.println("ACK confirmed!");
+            waitingForAck = false;
+        }
+
+        delay(1);
     }
 
     delay(2000);
