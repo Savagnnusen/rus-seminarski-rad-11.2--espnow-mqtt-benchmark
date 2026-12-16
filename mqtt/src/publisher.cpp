@@ -37,6 +37,8 @@ bool waitingForAck = false;
 const unsigned long ACK_TIMEOUT = 500000;
 
 
+RTC_DATA_ATTR uint32_t sequenceCounter = 0; //locates data in RTC memory
+RTC_DATA_ATTR uint32_t ackCounter = 0;
 
 
 void onAckRecv(char* topic, byte* payload, unsigned int length)
@@ -57,11 +59,11 @@ void onAckRecv(char* topic, byte* payload, unsigned int length)
         rtt = endTime - startTime;
 
         waitingForAck = false;
+        ackCounter++;
 
         Serial.print("ACK confirmed: ");
         Serial.println(ack);
-
-
+        
 
         Serial.print("RTT: ");
         Serial.print(rtt);
@@ -85,8 +87,6 @@ void goToSleep()
 }
 
 
-RTC_DATA_ATTR uint32_t sequenceCounter = 0; //locates data in RTC memory
-RTC_DATA_ATTR uint32_t ackCounter = 0;
 
 void setup() 
 {
@@ -153,7 +153,7 @@ void loop()
     podaci.sequence = ++sequenceCounter;
 
     waitingForAck = true; 
-    ackCounter++;
+    
     startTime = esp_timer_get_time();
 
     bool result = mqttClient.publish(topic, (uint8_t*)&podaci, sizeof(podaci) );
