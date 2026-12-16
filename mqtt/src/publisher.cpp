@@ -62,7 +62,7 @@ void onAckRecv(char* topic, byte* payload, unsigned int length)
         Serial.println(ack);
 
 
-        
+
         Serial.print("RTT: ");
         Serial.print(rtt);
         Serial.println(" us");
@@ -80,12 +80,13 @@ void goToSleep()
     Serial.println("Entering deep sleep...");
     Serial.flush();
 
-    esp_sleep_enable_timer_wakeup(10000000ULL);
+    esp_sleep_enable_timer_wakeup(2000000ULL);
     esp_deep_sleep_start();
 }
 
 
 RTC_DATA_ATTR uint32_t sequenceCounter = 0; //locates data in RTC memory
+RTC_DATA_ATTR uint32_t ackCounter = 0;
 
 void setup() 
 {
@@ -111,6 +112,8 @@ void setup()
     mqttClient.setCallback(onAckRecv);
 }
 
+
+int32_t rssi = WiFi.RSSI();
 void loop()
 {
     if (!mqttClient.connected())
@@ -150,7 +153,7 @@ void loop()
     podaci.sequence = ++sequenceCounter;
 
     waitingForAck = true; 
- 
+    ackCounter++;
     startTime = esp_timer_get_time();
 
     bool result = mqttClient.publish(topic, (uint8_t*)&podaci, sizeof(podaci) );
@@ -183,5 +186,23 @@ void loop()
         delay(1);
     }
 
+    float ackLoss = 100.0f *
+    (sequenceCounter - ackCounter) / sequenceCounter;
+
+    Serial.print("Sent: ");
+    Serial.println(sequenceCounter);
+
+    Serial.print("Confirmed: ");
+    Serial.println(ackCounter);
+
+    Serial.print("ACK loss: ");
+    Serial.print(ackLoss);
+    Serial.println(" %");
+
+    rssi = WiFi.RSSI();
+
+    Serial.print("RSSI: ");
+    Serial.print(rssi);
+    Serial.println(" dBm");
     goToSleep();
 }
