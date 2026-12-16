@@ -4,7 +4,7 @@
 #include <DHT.h>
 #include"secrets.h"
 #include <esp_timer.h>
-
+#include <esp_sleep.h>
 
 #define DHTPIN 26
 #define DHTTYPE DHT22
@@ -37,6 +37,8 @@ bool waitingForAck = false;
 const unsigned long ACK_TIMEOUT = 500000;
 
 
+
+
 void onAckRecv(char* topic, byte* payload, unsigned int length)
 {
     if (strcmp(topic, ackTopic) != 0 ||
@@ -53,17 +55,37 @@ void onAckRecv(char* topic, byte* payload, unsigned int length)
     {
         endTime = esp_timer_get_time();
         rtt = endTime - startTime;
-        
+
         waitingForAck = false;
 
         Serial.print("ACK confirmed: ");
         Serial.println(ack);
 
+
+        
         Serial.print("RTT: ");
         Serial.print(rtt);
         Serial.println(" us");
+
+        Serial.print("Wake-up delivery time: ");
+        Serial.print(endTime);
+        Serial.println(" us");
     }
 }
+
+void goToSleep()
+{
+    mqttClient.disconnect();
+
+    Serial.println("Entering deep sleep...");
+    Serial.flush();
+
+    esp_sleep_enable_timer_wakeup(10000000ULL);
+    esp_deep_sleep_start();
+}
+
+
+RTC_DATA_ATTR uint32_t sequenceCounter = 0; //locates data in RTC memory
 
 void setup() 
 {
@@ -125,7 +147,7 @@ void loop()
         return;
     }
 
-    podaci.sequence++;
+    podaci.sequence = ++sequenceCounter;
 
     waitingForAck = true; 
  
@@ -161,5 +183,5 @@ void loop()
         delay(1);
     }
 
-    delay(2000);
+    goToSleep();
 }
