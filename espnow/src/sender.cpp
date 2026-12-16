@@ -37,7 +37,7 @@ int64_t rtt;
 
 const unsigned long ACK_TIMEOUT = 500000;
 
-// Primanje ACK-a
+
 void onAckRecv(const esp_now_recv_info_t *info,
                const uint8_t *data, int len)
 {
@@ -53,7 +53,6 @@ void onAckRecv(const esp_now_recv_info_t *info,
     lastAck.store(ack);
 }
 
-// Deep sleep
 void goToSleep()
 {
     Serial.println("Entering deep sleep...");
@@ -108,7 +107,7 @@ void loop()
         return;
     }
 
-    // Ocitavanje senzora
+
     podaci.temperatura = dht.readTemperature();
     podaci.vlaznost = dht.readHumidity();
 
@@ -124,7 +123,7 @@ void loop()
 
     waitingForAck = true;
 
-    // Pocetak mjerenja
+
     startTime = esp_timer_get_time();
 
     esp_err_t result = esp_now_send(
@@ -144,7 +143,6 @@ void loop()
         waitingForAck = false;
     }
 
-    // Cekanje ACK-a
     while (waitingForAck)
     {
         if (esp_timer_get_time() - startTime >= ACK_TIMEOUT)
