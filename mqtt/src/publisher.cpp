@@ -2,8 +2,8 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
 
-const char* ssid = "Sava-centrala";
-const char* password = "Volimmlatit";
+const char* ssid = "";
+const char* password = "";
 
 void setup() {
     Serial.begin(115200);
