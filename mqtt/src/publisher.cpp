@@ -33,6 +33,7 @@ const char* ackTopic = "rus/sensor/ack";
 
 
 bool waitingForAck = false;
+bool ackReceived = false;
 
 const unsigned long ACK_TIMEOUT = 500000;
 
@@ -59,6 +60,7 @@ void onAckRecv(char* topic, byte* payload, unsigned int length)
         rtt = endTime - startTime;
 
         waitingForAck = false;
+        ackReceived = true;
         ackCounter++;
 
         Serial.print("ACK confirmed: ");
@@ -82,7 +84,7 @@ void goToSleep()
     Serial.println("Entering deep sleep...");
     Serial.flush();
 
-    esp_sleep_enable_timer_wakeup(2000000ULL);
+    esp_sleep_enable_timer_wakeup(10000000ULL);
     esp_deep_sleep_start();
 }
 
@@ -112,8 +114,29 @@ void setup()
     mqttClient.setCallback(onAckRecv);
 }
 
+void printCSV(bool result, int32_t rssi)
+{
+    Serial.print("CSV,MQTT,");
+    Serial.print(podaci.sequence);
+    Serial.print(",");
 
-int32_t rssi = WiFi.RSSI();
+    Serial.print(!result ? "PUBLISH_ERROR" : ackReceived ? "ACK" : "TIMEOUT");
+
+    Serial.print(",");
+
+    if (ackReceived)
+        Serial.print(rtt);
+
+    Serial.print(",");
+
+    if (ackReceived)
+        Serial.print(endTime);
+
+    Serial.print(",");
+    Serial.println(rssi);
+}
+
+int32_t rssi;
 void loop()
 {
     if (!mqttClient.connected())
@@ -153,7 +176,8 @@ void loop()
     podaci.sequence = ++sequenceCounter;
 
     waitingForAck = true; 
-    
+    ackReceived = false;
+
     startTime = esp_timer_get_time();
 
     bool result = mqttClient.publish(topic, (uint8_t*)&podaci, sizeof(podaci) );
@@ -176,7 +200,7 @@ void loop()
     {
         mqttClient.loop();
 
-        if (waitingForAck == 1 && esp_timer_get_time() - startTime >= ACK_TIMEOUT)
+        if (waitingForAck && esp_timer_get_time() - startTime >= ACK_TIMEOUT)
         {
             Serial.println("ACK timeout!");
             waitingForAck = false;
@@ -204,5 +228,7 @@ void loop()
     Serial.print("RSSI: ");
     Serial.print(rssi);
     Serial.println(" dBm");
+
+    printCSV(result, rssi);
     goToSleep();
 }

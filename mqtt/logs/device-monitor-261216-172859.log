@@ -1,0 +1,906 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 1
+ACK confirmed: 1
+RTT: 23283 us
+Wake-up delivery time: 4385830 us
+Sent: 1
+Confirmed: 1
+ACK loss: 0.00 %
+RSSI: -59 dBm
+CSV,MQTT,1,ACK,23283,4385830,-59
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 2
+ACK confirmed: 2
+RTT: 25503 us
+Wake-up delivery time: 4105797 us
+Sent: 2
+Confirmed: 2
+ACK loss: 0.00 %
+RSSI: -56 dBm
+CSV,MQTT,2,ACK,25503,4105797,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 3
+ACK confirmed: 3
+RTT: 19492 us
+Wake-up delivery time: 4276782 us
+Sent: 3
+Confirmed: 3
+ACK loss: 0.00 %
+RSSI: -53 dBm
+CSV,MQTT,3,ACK,19492,4276782,-53
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 4
+ACK confirmed: 4
+RTT: 152445 us
+Wake-up delivery time: 3861799 us
+Sent: 4
+Confirmed: 4
+ACK loss: 0.00 %
+RSSI: -55 dBm
+CSV,MQTT,4,ACK,152445,3861799,-55
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 5
+ACK timeout!
+Sent: 5
+Confirmed: 4
+ACK loss: 20.00 %
+RSSI: -56 dBm
+CSV,MQTT,5,TIMEOUT,,,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 6
+ACK confirmed: 6
+RTT: 24491 us
+Wake-up delivery time: 4233794 us
+Sent: 6
+Confirmed: 5
+ACK loss: 16.67 %
+RSSI: -57 dBm
+CSV,MQTT,6,ACK,24491,4233794,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 7
+ACK confirmed: 7
+RTT: 17604 us
+Wake-up delivery time: 3686901 us
+Sent: 7
+Confirmed: 6
+ACK loss: 14.29 %
+RSSI: -57 dBm
+CSV,MQTT,7,ACK,17604,3686901,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 8
+ACK confirmed: 8
+RTT: 22487 us
+Wake-up delivery time: 4300782 us
+Sent: 8
+Confirmed: 7
+ACK loss: 12.50 %
+RSSI: -58 dBm
+CSV,MQTT,8,ACK,22487,4300782,-58
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 9
+ACK confirmed: 9
+RTT: 146488 us
+Wake-up delivery time: 3843783 us
+Sent: 9
+Confirmed: 8
+ACK loss: 11.11 %
+RSSI: -55 dBm
+CSV,MQTT,9,ACK,146488,3843783,-55
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 10
+ACK timeout!
+Sent: 10
+Confirmed: 8
+ACK loss: 20.00 %
+RSSI: -57 dBm
+CSV,MQTT,10,TIMEOUT,,,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 11
+ACK confirmed: 11
+RTT: 91625 us
+Wake-up delivery time: 4198926 us
+Sent: 11
+Confirmed: 9
+ACK loss: 18.18 %
+RSSI: -57 dBm
+CSV,MQTT,11,ACK,91625,4198926,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 12
+ACK timeout!
+Sent: 12
+Confirmed: 9
+ACK loss: 25.00 %
+RSSI: -57 dBm
+CSV,MQTT,12,TIMEOUT,,,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 13
+ACK confirmed: 13
+RTT: 31682 us
+Wake-up delivery time: 4187899 us
+Sent: 13
+Confirmed: 10
+ACK loss: 23.08 %
+RSSI: -57 dBm
+CSV,MQTT,13,ACK,31682,4187899,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 14
+ACK confirmed: 14
+RTT: 20246 us
+Wake-up delivery time: 4330796 us
+Sent: 14
+Confirmed: 11
+ACK loss: 21.43 %
+RSSI: -57 dBm
+CSV,MQTT,14,ACK,20246,4330796,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 15
+ACK confirmed: 15
+RTT: 26336 us
+Wake-up delivery time: 3894741 us
+Sent: 15
+Confirmed: 12
+ACK loss: 20.00 %
+RSSI: -61 dBm
+CSV,MQTT,15,ACK,26336,3894741,-61
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 16
+ACK confirmed: 16
+RTT: 186462 us
+Wake-up delivery time: 4452800 us
+Sent: 16
+Confirmed: 13
+ACK loss: 18.75 %
+RSSI: -60 dBm
+CSV,MQTT,16,ACK,186462,4452800,-60
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 17
+ACK confirmed: 17
+RTT: 161650 us
+Wake-up delivery time: 3893085 us
+Sent: 17
+Confirmed: 14
+ACK loss: 17.65 %
+RSSI: -59 dBm
+CSV,MQTT,17,ACK,161650,3893085,-59
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 18
+ACK timeout!
+Sent: 18
+Confirmed: 14
+ACK loss: 22.22 %
+RSSI: -59 dBm
+CSV,MQTT,18,TIMEOUT,,,-59
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 19
+ACK confirmed: 19
+RTT: 199593 us
+Wake-up delivery time: 4014851 us
+Sent: 19
+Confirmed: 15
+ACK loss: 21.05 %
+RSSI: -57 dBm
+CSV,MQTT,19,ACK,199593,4014851,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 20
+ACK confirmed: 20
+RTT: 42388 us
+Wake-up delivery time: 3662779 us
+Sent: 20
+Confirmed: 16
+ACK loss: 20.00 %
+RSSI: -56 dBm
+CSV,MQTT,20,ACK,42388,3662779,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 21
+ACK confirmed: 21
+RTT: 41440 us
+Wake-up delivery time: 4342796 us
+Sent: 21
+Confirmed: 17
+ACK loss: 19.05 %
+RSSI: -56 dBm
+CSV,MQTT,21,ACK,41440,4342796,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 22
+ACK confirmed: 22
+RTT: 40491 us
+Wake-up delivery time: 3895790 us
+Sent: 22
+Confirmed: 18
+ACK loss: 18.18 %
+RSSI: -54 dBm
+CSV,MQTT,22,ACK,40491,3895790,-54
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 23
+ACK timeout!
+Sent: 23
+Confirmed: 18
+ACK loss: 21.74 %
+RSSI: -56 dBm
+CSV,MQTT,23,TIMEOUT,,,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 24
+ACK confirmed: 24
+RTT: 188496 us
+Wake-up delivery time: 4401748 us
+Sent: 24
+Confirmed: 19
+ACK loss: 20.83 %
+RSSI: -55 dBm
+CSV,MQTT,24,ACK,188496,4401748,-55
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 25
+ACK confirmed: 25
+RTT: 16585 us
+Wake-up delivery time: 4117788 us
+Sent: 25
+Confirmed: 20
+ACK loss: 20.00 %
+RSSI: -58 dBm
+CSV,MQTT,25,ACK,16585,4117788,-58
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 26
+ACK confirmed: 26
+RTT: 38163 us
+Wake-up delivery time: 4119729 us
+Sent: 26
+Confirmed: 21
+ACK loss: 19.23 %
+RSSI: -56 dBm
+CSV,MQTT,26,ACK,38163,4119729,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 27
+ACK confirmed: 27
+RTT: 20535 us
+Wake-up delivery time: 4486795 us
+Sent: 27
+Confirmed: 22
+ACK loss: 18.52 %
+RSSI: -57 dBm
+CSV,MQTT,27,ACK,20535,4486795,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 28
+ACK confirmed: 28
+RTT: 19579 us
+Wake-up delivery time: 4289780 us
+Sent: 28
+Confirmed: 23
+ACK loss: 17.86 %
+RSSI: -57 dBm
+CSV,MQTT,28,ACK,19579,4289780,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 29
+ACK confirmed: 29
+RTT: 334507 us
+Wake-up delivery time: 4036796 us
+Sent: 29
+Confirmed: 24
+ACK loss: 17.24 %
+RSSI: -57 dBm
+CSV,MQTT,29,ACK,334507,4036796,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 30
+ACK confirmed: 30
+RTT: 180394 us
+Wake-up delivery time: 4310788 us
+Sent: 30
+Confirmed: 25
+ACK loss: 16.67 %
+RSSI: -56 dBm
+CSV,MQTT,30,ACK,180394,4310788,-56
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.............
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 31
+ACK timeout!
+Sent: 31
+Confirmed: 25
+ACK loss: 19.35 %
+RSSI: -54 dBm
+CSV,MQTT,31,TIMEOUT,,,-54
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 32
+ACK confirmed: 32
+RTT: 17391 us
+Wake-up delivery time: 4092783 us
+Sent: 32
+Confirmed: 26
+ACK loss: 18.75 %
+RSSI: -57 dBm
+CSV,MQTT,32,ACK,17391,4092783,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 33
+ACK confirmed: 33
+RTT: 18385 us
+Wake-up delivery time: 4293798 us
+Sent: 33
+Confirmed: 27
+ACK loss: 18.18 %
+RSSI: -59 dBm
+CSV,MQTT,33,ACK,18385,4293798,-59
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 34
+ACK confirmed: 34
+RTT: 115539 us
+Wake-up delivery time: 4056780 us
+Sent: 34
+Confirmed: 28
+ACK loss: 17.65 %
+RSSI: -57 dBm
+CSV,MQTT,34,ACK,115539,4056780,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 35
+ACK timeout!
+Sent: 35
+Confirmed: 28
+ACK loss: 20.00 %
+RSSI: -57 dBm
+CSV,MQTT,35,TIMEOUT,,,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 36
+ACK confirmed: 36
+RTT: 177281 us
+Wake-up delivery time: 4401785 us
+Sent: 36
+Confirmed: 29
+ACK loss: 19.44 %
+RSSI: -57 dBm
+CSV,MQTT,36,ACK,177281,4401785,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 37
+ACK confirmed: 37
+RTT: 21248 us
+Wake-up delivery time: 3716777 us
+Sent: 37
+Confirmed: 30
+ACK loss: 18.92 %
+RSSI: -58 dBm
+CSV,MQTT,37,ACK,21248,3716777,-58
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 38
+ACK confirmed: 38
+RTT: 145390 us
+Wake-up delivery time: 4258783 us
+Sent: 38
+Confirmed: 31
+ACK loss: 18.42 %
+RSSI: -59 dBm
+CSV,MQTT,38,ACK,145390,4258783,-59
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 39
+ACK confirmed: 39
+RTT: 89396 us
+Wake-up delivery time: 6958788 us
+Sent: 39
+Confirmed: 32
+ACK loss: 17.95 %
+RSSI: -58 dBm
+CSV,MQTT,39,ACK,89396,6958788,-58
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 40
+ACK confirmed: 40
+RTT: 15382 us
+Wake-up delivery time: 4113816 us
+Sent: 40
+Confirmed: 33
+ACK loss: 17.50 %
+RSSI: -61 dBm
+CSV,MQTT,40,ACK,15382,4113816,-61
+Entering deep sleep...

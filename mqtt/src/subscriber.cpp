@@ -30,7 +30,24 @@ void onDataRecv(char* topic, byte* payload, unsigned int length)
     
     uint32_t ack = podaci.sequence;
 
-    mqttClient.publish(ackTopic, (uint8_t*)&ack, sizeof(ack));
+bool ackSent = mqttClient.publish(
+    ackTopic,
+    (uint8_t*)&ack,
+    sizeof(ack)
+);
+
+if (!ackSent)
+{
+    Serial.println("ACK publish failed!");
+}
+
+    if (!ackSent)
+        Serial.println("ACK publish failed!");
+
+    Serial.print("RX,MQTT,");
+    Serial.print(podaci.sequence);
+    Serial.print(",");
+    Serial.println(ackSent ? "ACK_SENT" : "ACK_ERROR");
 
     Serial.print("Sequence: ");
     Serial.print(podaci.sequence);
