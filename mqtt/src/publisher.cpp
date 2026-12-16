@@ -3,7 +3,7 @@
 #include <PubSubClient.h>
 #include <DHT.h>
 #include"secrets.h"
-
+#include <esp_timer.h>
 
 
 #define DHTPIN 26
@@ -17,6 +17,10 @@ const char* topic = "rus/sensor/data";
 WiFiClient wifiClient;
 PubSubClient mqttClient(wifiClient);
 
+int64_t startTime;
+int64_t endTime;
+int64_t rtt;
+
 struct SensorData {
     uint32_t sequence;
     float temperatura;
@@ -29,8 +33,8 @@ const char* ackTopic = "rus/sensor/ack";
 
 
 bool waitingForAck = false;
-unsigned long sendTime = 0;
-const unsigned long ACK_TIMEOUT = 500;
+
+const unsigned long ACK_TIMEOUT = 500000;
 
 
 void onAckRecv(char* topic, byte* payload, unsigned int length)
@@ -45,12 +49,19 @@ void onAckRecv(char* topic, byte* payload, unsigned int length)
     memcpy(&ack, payload, sizeof(ack));
 
     if (waitingForAck && ack == podaci.sequence &&
-        millis() - sendTime < ACK_TIMEOUT)
+        esp_timer_get_time() - startTime < ACK_TIMEOUT)
     {
+        endTime = esp_timer_get_time();
+        rtt = endTime - startTime;
+        
         waitingForAck = false;
 
         Serial.print("ACK confirmed: ");
         Serial.println(ack);
+
+        Serial.print("RTT: ");
+        Serial.print(rtt);
+        Serial.println(" us");
     }
 }
 
@@ -117,16 +128,15 @@ void loop()
     podaci.sequence++;
 
     waitingForAck = true; 
-    sendTime = millis();
+ 
+    startTime = esp_timer_get_time();
 
-    bool result = mqttClient.publish(
-        topic,
-        (uint8_t*)&podaci,
-        sizeof(podaci)
-    );
+    bool result = mqttClient.publish(topic, (uint8_t*)&podaci, sizeof(podaci) );
 
     if (result)
     {
+        
+
         Serial.print("Data published: ");
         Serial.println(podaci.sequence);
     }
@@ -141,12 +151,12 @@ void loop()
     {
         mqttClient.loop();
 
-        if (waitingForAck &&
-            millis() - sendTime >= ACK_TIMEOUT)
+        if (waitingForAck == 1 && esp_timer_get_time() - startTime >= ACK_TIMEOUT)
         {
             Serial.println("ACK timeout!");
             waitingForAck = false;
         }
+    
 
         delay(1);
     }
