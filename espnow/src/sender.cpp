@@ -3,6 +3,7 @@
 #include <DHT.h>
 #include <esp_now.h>
 #include <atomic>
+#include <esp_timer.h>
 
 #define DHTPIN 26
 #define DHTTYPE DHT22
@@ -29,7 +30,7 @@ unsigned int sequence = 0;
 sensorData podaci;
 bool espReady = 0;
 
-
+std::atomic<uint32_t> lastAck{0};
 void onAckRecv(const esp_now_recv_info_t *info,
                const uint8_t *data, int len) {
 
@@ -40,14 +41,20 @@ void onAckRecv(const esp_now_recv_info_t *info,
     uint32_t ack;
     memcpy(&ack, data, sizeof(ack));
 
+    lastAck.store(ack);
+
     Serial.print("ACK received: ");
     Serial.println(ack);
 }
 
-unsigned long sendTime = 0;
-const unsigned long ACK_TIMEOUT = 500;
+int64_t startTime;
+int64_t endTime;
+int64_t rtt;
 
-std::atomic<uint32_t> lastAck{0};
+unsigned long sendTime = 0;
+const unsigned long ACK_TIMEOUT = 500000;
+
+
 
 void setup() {
     Serial.begin(115200);
@@ -106,44 +113,43 @@ void loop()
     }
     podaci.sequence++;
     waitingForAck = 1;
-    sendTime = millis();
 
-      esp_err_t result = esp_now_send(
-        receiverAddress,
-        (uint8_t*)&podaci,
-        sizeof(podaci)
-    );
-
-
-  
-
+    startTime = esp_timer_get_time();
+   // sendTime = milis();
+    esp_err_t result = esp_now_send( receiverAddress, (uint8_t*)&podaci, sizeof(podaci));
 
     if (result == ESP_OK) 
     {
         Serial.println("Data queued for sending!");
-       
     } 
     else 
     {
         Serial.println("Send error!");
-         waitingForAck = 0;
+        waitingForAck = 0;
     }
 
     while (waitingForAck)
     {
-        if (millis() - sendTime >= ACK_TIMEOUT)
+        if (esp_timer_get_time() - startTime >= ACK_TIMEOUT)
         {
             Serial.println("ACK timeout!");
             waitingForAck = false;
         }
         else if (lastAck.load() == podaci.sequence)
         {
+            endTime = esp_timer_get_time();
+            rtt = endTime - startTime;
+
             Serial.println("ACK confirmed!");
+
+            Serial.print("RTT: ");
+            Serial.print(rtt);
+            Serial.println(" us");
             waitingForAck = false;
         }
 
         delay(1);
     }
-
+   
     delay(2000);
 }

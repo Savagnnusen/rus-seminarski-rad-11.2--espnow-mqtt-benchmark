@@ -4,6 +4,8 @@
 #include <DHT.h>
 #include"secrets.h"
 
+
+
 #define DHTPIN 26
 #define DHTTYPE DHT22
 
