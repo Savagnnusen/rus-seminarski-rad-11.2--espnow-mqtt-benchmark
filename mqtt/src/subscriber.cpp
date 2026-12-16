@@ -16,6 +16,7 @@ struct SensorData {
 };
 
 SensorData podaci;
+const char* ackTopic = "rus/sensor/ack";
 
 
 void onDataRecv(char* topic, byte* payload, unsigned int length)
@@ -26,6 +27,10 @@ void onDataRecv(char* topic, byte* payload, unsigned int length)
     }
 
     memcpy(&podaci, payload, sizeof(podaci));
+    
+    uint32_t ack = podaci.sequence;
+
+    mqttClient.publish(ackTopic, (uint8_t*)&ack, sizeof(ack));
 
     Serial.print("Sequence: ");
     Serial.print(podaci.sequence);
@@ -36,8 +41,13 @@ void onDataRecv(char* topic, byte* payload, unsigned int length)
     Serial.print(" C | Vlaznost: ");
     Serial.print(podaci.vlaznost);
     Serial.println(" %");
+
+  
 }
-void setup() {
+
+
+void setup() 
+{
     Serial.begin(115200);
     WiFi.mode(WIFI_STA);
     WiFi.begin(ssid, password);

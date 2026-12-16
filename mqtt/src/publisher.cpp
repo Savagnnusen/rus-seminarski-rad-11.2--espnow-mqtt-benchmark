@@ -23,6 +23,35 @@ struct SensorData {
 
 SensorData podaci;
 
+const char* ackTopic = "rus/sensor/ack";
+
+
+bool waitingForAck = false;
+unsigned long sendTime = 0;
+const unsigned long ACK_TIMEOUT = 500;
+
+
+void onAckRecv(char* topic, byte* payload, unsigned int length)
+{
+    if (strcmp(topic, ackTopic) != 0 ||
+        length != sizeof(uint32_t))
+    {
+        return;
+    }
+
+    uint32_t ack;
+    memcpy(&ack, payload, sizeof(ack));
+
+    if (waitingForAck && ack == podaci.sequence &&
+        millis() - sendTime < ACK_TIMEOUT)
+    {
+        waitingForAck = false;
+
+        Serial.print("ACK confirmed: ");
+        Serial.println(ack);
+    }
+}
+
 void setup() 
 {
     Serial.begin(115200);
@@ -44,24 +73,33 @@ void setup()
     Serial.println(WiFi.localIP());
 
     mqttClient.setServer(mqtt_server,1883);
-
+    mqttClient.setCallback(onAckRecv);
 }
 
-void loop() {
-
-    if(!mqttClient.connected())
+void loop()
+{
+    if (!mqttClient.connected())
     {
-        if(!mqttClient.connect("ESP32-Publisher"))
+        if (!mqttClient.connect("ESP32-Publisher"))
         {
             Serial.print("MQTT connection failed: ");
             Serial.println(mqttClient.state());
             delay(2000);
             return;
         }
-    }
-      Serial.println("MQTT connected!");
 
-          mqttClient.loop();
+        Serial.println("MQTT connected!");
+
+        if (!mqttClient.subscribe(ackTopic))
+        {
+            Serial.println("Subscription failed!");
+            mqttClient.disconnect();
+            delay(2000);
+            return;
+        }
+    }
+
+    mqttClient.loop();
 
     podaci.temperatura = dht.readTemperature();
     podaci.vlaznost = dht.readHumidity();
@@ -75,6 +113,9 @@ void loop() {
     }
 
     podaci.sequence++;
+
+    waitingForAck = true; 
+    sendTime = millis();
 
     bool result = mqttClient.publish(
         topic,
@@ -90,6 +131,22 @@ void loop() {
     else
     {
         Serial.println("Publish error!");
+        waitingForAck = false;
+    }
+
+    // Cekanje ACK-a
+    while (waitingForAck)
+    {
+        mqttClient.loop();
+
+        if (waitingForAck &&
+            millis() - sendTime >= ACK_TIMEOUT)
+        {
+            Serial.println("ACK timeout!");
+            waitingForAck = false;
+        }
+
+        delay(1);
     }
 
     delay(2000);
