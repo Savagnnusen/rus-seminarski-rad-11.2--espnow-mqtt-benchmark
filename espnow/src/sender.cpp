@@ -30,6 +30,7 @@ std::atomic<uint32_t> lastAck{0};
 std::atomic<int32_t> rssi{0};
 
 RTC_DATA_ATTR uint32_t sequenceCounter = 0;
+RTC_DATA_ATTR uint32_t ackCounter = 0;
 
 int64_t startTime;
 int64_t endTime;
@@ -155,6 +156,8 @@ void loop()
             endTime = esp_timer_get_time();
             rtt = endTime - startTime;
 
+            ackCounter++;
+            
             Serial.print("ACK confirmed: ");
             Serial.println(podaci.sequence);
 
@@ -175,6 +178,19 @@ void loop()
 
         delay(1);
     }
+
+    float ackLoss = 100.0f *
+    (sequenceCounter - ackCounter) / sequenceCounter;
+
+    Serial.print("Sent: ");
+    Serial.println(sequenceCounter);
+
+    Serial.print("Confirmed: ");
+    Serial.println(ackCounter);
+
+    Serial.print("ACK loss: ");
+    Serial.print(ackLoss);
+    Serial.println(" %");
 
     goToSleep();
 }
