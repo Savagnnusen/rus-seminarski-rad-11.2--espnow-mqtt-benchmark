@@ -22,9 +22,11 @@ struct sensorData {
 };
 
 sensorData podaci;
+bool ackReceived = false;
 
 bool espReady = false;
 bool waitingForAck = false;
+
 
 std::atomic<uint32_t> lastAck{0};
 std::atomic<int32_t> rssi{0};
@@ -100,6 +102,33 @@ void setup()
     Serial.println("Sender ready!");
 }
 
+void printCSV(esp_err_t result)
+{
+    Serial.print("CSV,ESP-NOW,");
+    Serial.print(podaci.sequence);
+    Serial.print(",");
+
+    Serial.print(result != ESP_OK ? "SEND_ERROR" :
+                 ackReceived ? "ACK" : "TIMEOUT");
+
+    Serial.print(",");
+
+    if (ackReceived)
+        Serial.print(rtt);
+
+    Serial.print(",");
+
+    if (ackReceived)
+        Serial.print(endTime);
+
+    Serial.print(",");
+
+    if (ackReceived)
+        Serial.print(rssi.load());
+
+    Serial.println();
+}
+
 void loop()
 {
     if (!espReady)
@@ -123,7 +152,7 @@ void loop()
     podaci.sequence = ++sequenceCounter;
 
     waitingForAck = true;
-
+    ackReceived = false;
 
     startTime = esp_timer_get_time();
 
@@ -155,9 +184,10 @@ void loop()
         {
             endTime = esp_timer_get_time();
             rtt = endTime - startTime;
+            ackReceived = 1;
 
             ackCounter++;
-            
+
             Serial.print("ACK confirmed: ");
             Serial.println(podaci.sequence);
 
@@ -192,5 +222,6 @@ void loop()
     Serial.print(ackLoss);
     Serial.println(" %");
 
+    printCSV(result);
     goToSleep();
 }
