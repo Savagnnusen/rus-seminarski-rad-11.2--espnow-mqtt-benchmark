@@ -1,0 +1,44 @@
+MAC address: 94:E6:86:A8:60:0C
+Sender ready!
+Data queued for sending: 14
+ACK confirmed: 14
+RTT: 6609 us
+Wake-up delivery time: 1079515 us
+RSSI: -64 dBm
+Sent: 14
+Confirmed: 14
+ACK loss: 0.00 %
+CSV,ESP-NOW,14,ACK,6609,1079515,-64
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+MAC address: 94:E6:86:A8:60:0C
+Sender ready!
+Data queued for sending: 15
+ACK confirmed: 15
+RTT: 6610 us
+Wake-up delivery time: 1079516 us
+RSSI: -63 dBm
+Sent: 15
+Confirmed: 15
+ACK loss: 0.00 %
+CSV,ESP-NOW,15,ACK,6610,1079516,-63
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
