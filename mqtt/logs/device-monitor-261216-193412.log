@@ -1,0 +1,108 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connection failed: -2
+MQTT connected!
+Data published: 1
+ACK timeout!
+Sent: 1
+Confirmed: 0
+ACK loss: 100.00 %
+RSSI: -57 dBm
+CSV,MQTT,1,TIMEOUT,,,-57
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 2
+ACK confirmed: 2
+RTT: 26629 us
+Wake-up delivery time: 3767657 us
+Sent: 2
+Confirmed: 1
+ACK loss: 50.00 %
+RSSI: -59 dBm
+CSV,MQTT,2,ACK,26629,3767657,-59
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi.......
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 3
+ACK confirmed: 3
+RTT: 170400 us
+Wake-up delivery time: 4352608 us
+Sent: 3
+Confirmed: 2
+ACK loss: 33.33 %
+RSSI: -58 dBm
+CSV,MQTT,3,ACK,170400,4352608,-58
+Entering deep sleep...
+ets Jul 29 2019 12:21:46
+
+rst:0x5 (DEEPSLEEP_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:4640
+load:0x40078000,len:15632
+load:0x40080400,len:3164
+entry 0x4008059c
+Connecing to WiFi........
+ Wifi connected!192.168.18.124
+MQTT connected!
+Data published: 4
+ACK confirmed: 4
+RTT: 29579 us
+Wake-up delivery time: 4228648 us
+Sent: 4
+Confirmed: 3
+ACK loss: 25.00 %
+RSSI: -58 dBm
+CSV,MQTT,4,ACK,29579,4228648,-58
+Entering deep sleep...
